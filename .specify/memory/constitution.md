@@ -1,50 +1,85 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+
+- Version change: unset -> 1.0.0
+- Modified principles: (added) "AI Evaluation Integrity"; "Test-First Scoring"; "Accessibility & Affordability"; "Security & Privacy"; "Observability & Reproducibility"; "Simplicity & Iterative Delivery"
+- Added sections: "Security & Compliance"; "Development Workflow & Quality Gates"
+- Removed sections: none
+- Templates requiring updates:
+	- .specify/templates/plan-template.md ✅ updated
+	- .specify/templates/spec-template.md ✅ updated
+	- .specify/templates/tasks-template.md ✅ updated
+	- .specify/templates/agent-file-template.md ✅ updated
+- Follow-up TODOs:
+	- TODO(RATIFICATION_DATE): original ratification date not found; please set ISO date YYYY-MM-DD
+-->
+
+# AI-Exam-Portal Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### AI Evaluation Integrity (NON-NEGOTIABLE)
+All automated scoring and feedback MUST be reproducible, auditable, and accompanied by an explicit explanation of the model's inputs,
+outputs, and scoring rationale. Evaluations that materially affect a candidate's result MUST include a versioned model identifier, a
+deterministic scoring pipeline, and a human-review escalation path. Rationale: Candidate trust and regulatory compliance require
+traceability and accountability for every automated decision.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Test-First Scoring (NON-NEGOTIABLE)
+All scoring algorithms, feature extractors, and evaluation contracts MUST have automated tests that demonstrate expected behavior on
+representative input sets. Test artifacts include unit tests, contract tests, and evaluation metric regressions. New scoring logic
+MUST ship with failing tests first, then be implemented to make tests pass.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Accessibility & Affordability
+The platform MUST be accessible (WCAG 2.1 AA where applicable) and optimized to minimize compute cost per exam. Design and
+architecture decisions SHOULD prioritize low-cost inference, client-side optimizations, and progressive enhancement so exams remain
+affordable and available in low-bandwidth environments.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Security & Privacy (NON-NEGOTIABLE)
+Candidate data, exam content, and model artifacts MUST be protected at rest and in transit. Personal data collection MUST follow
+data-minimization, retention, and deletion policies that satisfy applicable laws (e.g., GDPR) and MUST be documented in the project
+privacy registry. Access to scoring models and answer-key artifacts MUST be role-gated and audited.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Observability & Reproducibility
+All evaluation runs MUST emit structured logs, deterministic outputs for a given model version and seed, and store artifacts necessary
+to reproduce a scoring decision. Monitoring MUST track scoring drift, latency, and correctness metrics; alerts MUST surface
+statistical regressions in scoring behavior.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Simplicity & Iterative Delivery
+Prefer modular, well-scoped components and an MVP-first delivery. Design choices that add complexity MUST be justified in the plan with
+measurable benefits and acceptance criteria. Breaking or restructuring principles requires explicit governance approval.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Security & Compliance
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Security and compliance requirements for AI-Exam-Portal:
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Data minimization: only collect fields required for scoring or identity verification.
+- Encryption: TLS for transport; AES-256 or equivalent for sensitive data at rest.
+- Access control: Role-based access control for exam content, scoring models, and candidate records.
+- Retention & deletion: Documented retention schedule; candidate data deletions MUST be supported and audited.
+- Content leak prevention: Model artifacts and training/exam data MUST be isolated and not exposed in public logs or debug outputs.
+
+## Development Workflow & Quality Gates
+
+- Pull requests implementing scoring logic or model updates MUST include: tests, evaluation metrics, a model artifact identifier, and a
+	short reproducibility checklist.
+- Merge gates: CI must run unit + contract tests, smoke evaluation on a representative dataset, and static analysis/security scans.
+- Approvals: Any model or scoring changes require sign-off from at least one ML engineer and one product/assessment owner.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Amendments to this constitution MUST be proposed as a pull request targeting `.specify/memory/constitution.md` and include:
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+1. A clear summary of the change and rationale.
+2. The semantic version bump proposed (MAJOR/MINOR/PATCH) with justification.
+3. Migration steps for any impacted artifacts (tests, templates, plans).
+
+Approval policy:
+
+- A successful amendment requires two approving reviewers, including at least one ML engineer or assessment specialist and one
+	project owner.
+- MAJOR version bumps (breaking governance or principle redefinition) require a migration plan and explicit announcement to the
+	project stakeholders.
+- MINOR bumps are for added principles or materially expanded guidance.
+- PATCH bumps cover wording clarifications, typo fixes, and non-semantic refinements.
+
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): set initial ratification date | **Last Amended**: 2026-02-21

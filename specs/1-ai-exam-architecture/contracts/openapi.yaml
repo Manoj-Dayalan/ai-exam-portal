@@ -1,0 +1,80 @@
+openapi: 3.0.3
+info:
+  title: AI Exam Portal API
+  version: 0.1.0
+servers:
+  - url: /api
+paths:
+  /auth/signup:
+    post:
+      summary: Register a new user
+      requestBody:
+        required: true
+      responses:
+        '201':
+          description: Created
+  /auth/login:
+    post:
+      summary: Login and receive JWT
+      requestBody:
+        required: true
+      responses:
+        '200':
+          description: OK
+  /exams/{examId}/start:
+    post:
+      summary: Start an exam session
+      parameters:
+        - name: examId
+          in: path
+          required: true
+      responses:
+        '201':
+          description: Session created
+  /sessions/{sessionId}:
+    get:
+      summary: Get session status
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+      responses:
+        '200':
+          description: OK
+  /sessions/{sessionId}/submit:
+    post:
+      summary: Submit section answers
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+      requestBody:
+        required: true
+      responses:
+        '202':
+          description: Accepted (scoring queued)
+  /results/{resultId}:
+    get:
+      summary: Retrieve scoring result and feedback
+      parameters:
+        - name: resultId
+          in: path
+          required: true
+      responses:
+        '200':
+          description: OK
+  /dashboard:
+    get:
+      summary: Candidate dashboard overview
+      responses:
+        '200':
+          description: OK
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []
+
